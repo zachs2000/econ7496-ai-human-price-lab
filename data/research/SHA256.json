@@ -1,0 +1,23 @@
+{
+  "consumer/clean_consumer_data.py": "6e56809f23ef97d1f9de75ea94479235fa8cf04c1aa35618e2071e09f2ccbcf5",
+  "consumer/consumer_cleaned_long.csv": "e140b1033b6c99c845ce36a860f0303c1315c775f98b87944a30993f4663e275",
+  "consumer/consumer_cleaning_log.json": "691f634a7eefa85aedd55177baf609145d3fcf5665718a1e957075a3fa3f206b",
+  "consumer/consumer_exclusions.csv": "a23550578b06a283e429097ff66cb7fe73bc8d38a7fe2c5e5177e481622452f9",
+  "consumer/consumer_field_dictionary.csv": "2b8d1b384d5c2accf61437274949cbad9f27d2c95129666e50ab0ca316b49e4f",
+  "consumer/consumer_treatment_log.csv": "8afa194d2c84df115401a451a61143548944f3fcdadf8d073dae9d2b748cdfa2",
+  "consumer/consumer_wtp_summary.csv": "2060f46ab2353123d3b7009b56afc1a43e89ba4ebd7695a84de849ee138b1b7a",
+  "consumer/Langer_consumer_deidentified.csv": "d7b8af3e1b2462b6f30e9d3a952767fb0f31e7579d1197574aadb41026dc77e8",
+  "consumer/Langer_consumer_results.json": "41a52f866c28ca714858aa5cb3360f22b918e2e225cf3aea8c090f586a72c8fe",
+  "consumer/Langer_README.md": "dd8a421584d5b79741dfcdc058d092d36c7a0530593932c4c79056374b272184",
+  "consumer/Langer_reproduce_consumer.py": "c5ce8e41f31f2d307c6d2c16520a5fa36b12a1659c962651eefaaf9186547afe",
+  "epoch/clean_epoch.py": "2e3a7b39eb671da3e6af2c6e920c7f3c0f5526d0fcf81bd5cdfbfea07deb145a",
+  "epoch/epoch_audit.json": "56bd7b54dd01496c812562b3d3ce0888969bf69d2ad8a0d65e70db08f847db8b",
+  "epoch/epoch_cleaning_explanation.txt": "f51409e7e4bdcc0898c4b626dc87dffaeb76923203f44f3b0b520b414a7912aa",
+  "epoch/epoch_cleaning_log.json": "ddb0be8b53ece292bfd6728cb3529f623c5a93c85e0fec730fcbb23e3a11def2",
+  "epoch/epoch_q15_cleaned.csv": "75be48bc47ab153f81f1e003be26a404b99774e68fe7034012749bd3c7c3dc35",
+  "epoch/epoch_q15_field_dictionary.csv": "ac0305626c13654783dc8f1c425299565802fc128587ae517d1a6ebf080b77ad",
+  "epoch/epoch_q15_summary.json": "6b6f4b63b8b0b2260d08069096e0449722f5bd0357ef017a8f49835301dbbb1b",
+  "epoch/epoch_q15_task_summary.csv": "f0c2e4010a34d1a75447770820746cf7f9ea3ab9b639817ce0f01a46c119aefc",
+  "epoch/ipsos_jul_2026_questionnaire.pdf": "7ebe81157cec17cd8780bf0e666401aef3bccf36d99fce666bcae5a72eef7178",
+  "epoch/polling_on_ai_usage_jul_2026_microdata.csv": "37e79dab48df759c755c05d6c10c53d128b5ad0250953e9a08a86fe3b8e6ac14"
+}
