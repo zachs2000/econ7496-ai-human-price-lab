@@ -1,0 +1,47 @@
+{
+  "script": "clean_epoch.py",
+  "input_file": "polling_on_ai_usage_jul_2026_microdata.csv",
+  "input_sha256": "37e79dab48df759c755c05d6c10c53d128b5ad0250953e9a08a86fe3b8e6ac14",
+  "input_rows": 1103,
+  "output_rows": 1103,
+  "rows_removed": 0,
+  "steps": [
+    "Verified frozen raw SHA256, row/column count, unique raw CaseID and employment eligibility.",
+    "Validated positive finite final weights and copied weight values without rounding or rescaling.",
+    "Assigned generated row_index; omitted all source identifiers, demographic columns and free text.",
+    "Validated Q15 answer domains, all-or-none negative-code pattern and exclusive none response.",
+    "Converted all 11 negative Q15 codes for each of 16 rows to blank nullable fields; retained rows with explicit answered/status flags.",
+    "Computed any_substitution only for valid answers; each respondent contributes at most one to any-task numerator.",
+    "Exported cleaned respondent CSV and reread it to verify counts, nulls and preserved weights.",
+    "Calculated weighted valid-answer descriptive rate, approximate effective-sample-size interval and separate full-sample denominator sensitivity."
+  ],
+  "missing_policy": "Blank CSV fields mean missing. A genuine 0 remains 0. Negative code -1 is unlabelled in supplied SAV dictionary, so this log does not assert why it is missing.",
+  "raw_files_modified": false,
+  "checks": {
+    "raw_rows": 1103,
+    "clean_rows": 1103,
+    "valid_answers": 1087,
+    "missing_answers": 16,
+    "any_yes": 212,
+    "none": 875,
+    "no_direct_identifiers_or_free_text_exported": true
+  },
+  "outputs": {
+    "epoch_q15_cleaned.csv": {
+      "sha256": "75be48bc47ab153f81f1e003be26a404b99774e68fe7034012749bd3c7c3dc35",
+      "bytes": 51088
+    },
+    "epoch_q15_summary.json": {
+      "sha256": "6b6f4b63b8b0b2260d08069096e0449722f5bd0357ef017a8f49835301dbbb1b",
+      "bytes": 2533
+    },
+    "epoch_q15_task_summary.csv": {
+      "sha256": "f0c2e4010a34d1a75447770820746cf7f9ea3ab9b639817ce0f01a46c119aefc",
+      "bytes": 1149
+    },
+    "epoch_q15_field_dictionary.csv": {
+      "sha256": "ac0305626c13654783dc8f1c425299565802fc128587ae517d1a6ebf080b77ad",
+      "bytes": 2331
+    }
+  }
+}

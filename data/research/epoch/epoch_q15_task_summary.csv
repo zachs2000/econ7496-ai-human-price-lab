@@ -1,0 +1,11 @@
+task_index,task,n_selected,n_answered,n_missing,weighted_pct_valid_answers,weighted_pct_full_sample_published_base
+1,Maintaining operational records,58,1087,16,5.423380325110355,5.346241411598485
+2,"Developing organizational policies, systems, or processes",42,1087,16,3.95292679885089,3.896702735595819
+3,Reading documents or materials to inform work processes,62,1087,16,5.814620805753056,5.731917121970715
+4,Determining values or prices of goods or services,30,1087,16,2.9047904242282887,2.863474425004116
+5,Analyzing data or evaluating its quality or accuracy,77,1087,16,7.2040579381718635,7.101591732795455
+6,Designing computer or information systems or applications,31,1087,16,2.9801874496234193,2.9377990482676686
+7,"Preparing documentation for contracts, applications, or permits",53,1087,16,5.109891302468439,5.0372112690562245
+8,Explaining or providing information to clients or customers,46,1087,16,4.42844860917412,4.365461008493932
+9,Advising others on business or operational matters,36,1087,16,3.47828790075478,3.428814816910112
+10,"Assessing student capabilities, needs, or performance",26,1087,16,2.4307309372812265,2.3961576762703

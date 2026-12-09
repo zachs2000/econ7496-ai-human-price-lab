@@ -1,0 +1,17 @@
+field,type,source,meaning,missing
+row_index,integer,generated 1-based input order,"Anonymous analysis row index, not a panel identifier",never
+final_weight,decimal,weight,"Final Ipsos re-raked survey weight, unchanged",never
+q15_answered,integer 0/1,Q15_1..Q15_11,1 when all Q15 responses are valid 0/1; 0 for unlabelled negative-coded response,never
+q15_status,text category,Q15_1..Q15_11,answered or missing_unlabelled_negative_code,never
+any_substitution,nullable integer 0/1,Q15_1..Q15_10,1 if at least one listed task selected; 0 only for an answered response with none selected,blank when Q15 unanswered
+none_of_listed_tasks,nullable integer 0/1,Q15_11,1 when none of the above selected; 0 when at least one task selected,blank when Q15 unanswered
+substitution_task_01,nullable integer 0/1,Q15_1,"1 selected, 0 not selected: Maintaining operational records",blank when Q15 unanswered
+substitution_task_02,nullable integer 0/1,Q15_2,"1 selected, 0 not selected: Developing organizational policies, systems, or processes",blank when Q15 unanswered
+substitution_task_03,nullable integer 0/1,Q15_3,"1 selected, 0 not selected: Reading documents or materials to inform work processes",blank when Q15 unanswered
+substitution_task_04,nullable integer 0/1,Q15_4,"1 selected, 0 not selected: Determining values or prices of goods or services",blank when Q15 unanswered
+substitution_task_05,nullable integer 0/1,Q15_5,"1 selected, 0 not selected: Analyzing data or evaluating its quality or accuracy",blank when Q15 unanswered
+substitution_task_06,nullable integer 0/1,Q15_6,"1 selected, 0 not selected: Designing computer or information systems or applications",blank when Q15 unanswered
+substitution_task_07,nullable integer 0/1,Q15_7,"1 selected, 0 not selected: Preparing documentation for contracts, applications, or permits",blank when Q15 unanswered
+substitution_task_08,nullable integer 0/1,Q15_8,"1 selected, 0 not selected: Explaining or providing information to clients or customers",blank when Q15 unanswered
+substitution_task_09,nullable integer 0/1,Q15_9,"1 selected, 0 not selected: Advising others on business or operational matters",blank when Q15 unanswered
+substitution_task_10,nullable integer 0/1,Q15_10,"1 selected, 0 not selected: Assessing student capabilities, needs, or performance",blank when Q15 unanswered

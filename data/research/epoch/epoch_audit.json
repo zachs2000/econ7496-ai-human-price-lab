@@ -1,0 +1,419 @@
+{
+  "dataset": "Epoch AI / Ipsos KnowledgePanel: Polling on AI usage, July 2026",
+  "audit_date": "2026-12-09",
+  "status": "public individual microdata verified; suitable descriptive premise evidence, not a human-price response test",
+  "official_page": "https://epoch.ai/data/polling/2026-07",
+  "links_observed_in": "official_page.html href attributes and JSON-LD DataDownload records; no guessed download names",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Official page links CC-BY and explicitly permits use, distribution and reproduction with source and author credit; JSON-LD license matches."
+  },
+  "citation": "Epoch AI (2026), Polling on AI usage (July 2026), with Ipsos. https://epoch.ai/data/polling/2026-07. Accessed 9 Dec 2026.",
+  "files": [
+    {
+      "file": "official_page.html",
+      "url": "https://epoch.ai/data/polling/2026-07",
+      "sha256": "aefceaa2f2f2e4e7ae7cff5000e9fa5b2ba80112db0502ecf96c38ab18b104d5",
+      "bytes": 130934
+    },
+    {
+      "file": "polling_on_ai_usage_jul_2026_microdata.csv",
+      "url": "https://epoch.ai/data/polling/polling_on_ai_usage_jul_2026_microdata.csv",
+      "sha256": "37e79dab48df759c755c05d6c10c53d128b5ad0250953e9a08a86fe3b8e6ac14",
+      "bytes": 613420
+    },
+    {
+      "file": "polling_on_ai_usage_jul_2026_microdata.sav",
+      "url": "https://epoch.ai/data/polling/polling_on_ai_usage_jul_2026_microdata.sav",
+      "sha256": "0c06537dca4595c7e867f6ed16577ff2f1119deae38f28161c4d73451449eeb9",
+      "bytes": 4173514
+    },
+    {
+      "file": "polling_on_ai_usage_jul_2026.csv",
+      "url": "https://epoch.ai/data/polling/polling_on_ai_usage_jul_2026.csv",
+      "sha256": "51c7cfaeee90ddf220d3f04a90c44466a16db4308d0881d2024accb19c4ca129",
+      "bytes": 720349
+    },
+    {
+      "file": "ipsos_jul_2026_questionnaire.pdf",
+      "url": "https://epoch.ai/data/polling/ipsos_jul_2026_questionnaire.pdf",
+      "sha256": "7ebe81157cec17cd8780bf0e666401aef3bccf36d99fce666bcae5a72eef7178",
+      "bytes": 264532
+    },
+    {
+      "file": "ipsos_jul_2026_methodology.docx",
+      "url": "https://epoch.ai/data/polling/ipsos_jul_2026_methodology.docx",
+      "sha256": "8c6cfe759b38e0bd35db3aa309e52531131c5fbddaab222a1beeaf45fa6f25b1",
+      "bytes": 7048076
+    }
+  ],
+  "verified_dimensions": {
+    "microdata_rows": 1103,
+    "microdata_columns": 333,
+    "unique_CaseID": 1103,
+    "aggregate_rows": 3008,
+    "aggregate_columns": 13,
+    "questionnaire_pages": 13,
+    "spss_dictionary_variables": 333,
+    "weight_sum": 1102.9992,
+    "QF1_redacted_rows": 2
+  },
+  "sampling": {
+    "population": "Employed/self-employed US adults age 18+, full or part time; English survey",
+    "fieldwork": "2026-07-10 through 2026-07-19",
+    "design": "Probability-based KnowledgePanel, address-based recruitment",
+    "flow": {
+      "general_population_screened": 1747,
+      "employment_qualified": 1106,
+      "quality_excluded": 3,
+      "released": 1103
+    },
+    "weight_column": "weight",
+    "weighting": "Final re-raked weights; March 2025 CPS benchmarks for gender by age, race/ethnicity, region by metro status, education, household income; scaled to qualified sample.",
+    "unit": "one respondent per row; task measures repeat within respondent",
+    "uncertainty": "Task reports from the same respondent are dependent. Preserve respondent as clustering unit. Published charts use 90% Wilson intervals on effective sample size; published SEs use linearization."
+  },
+  "tasks": {
+    "1": "Maintaining operational records",
+    "2": "Developing organizational policies, systems, or processes",
+    "3": "Reading documents or materials to inform work processes",
+    "4": "Determining values or prices of goods or services",
+    "5": "Analyzing data, or evaluate the quality or accuracy of data",
+    "6": "Designing computer or information systems or applications",
+    "7": "Preparing documentation for contracts, applications, or permits",
+    "8": "Explaining or provide information to clients or customers (incl. about products or services)",
+    "9": "Advising others on business or operational matters",
+    "10": "Assessing student capabilities, needs, or performance"
+  },
+  "relevant_fields": [
+    {
+      "columns": "Q1_1..10",
+      "meaning": "Regular tasks in current main job; selected/not selected indicators.",
+      "codes": {
+        "0": "not selected",
+        "1": "selected",
+        "-1": "unlabelled negative code; treat as nonresponse, not a valid answer"
+      }
+    },
+    {
+      "columns": "Q8_1..9",
+      "meaning": "Subscription type used most often for each AI service used for work in previous seven days; no amounts.",
+      "codes": {
+        "1": "Free plan (no paid subscription)",
+        "2": "Employer-provided subscription",
+        "3": "Personal paid subscription",
+        "4": "Both employer-provided and personal paid subscription",
+        "5": "Not sure"
+      }
+    },
+    {
+      "columns": "Q9_1..10",
+      "meaning": "Current role of AI within each regular task. Overall experience, not restricted to prior week.",
+      "codes": {
+        "1": "I do this task myself, without using AI",
+        "2": "I use AI for some part of this task, but still do some of it myself",
+        "3": "AI now does most or all of this task instead of me",
+        "4": "I tried using AI for this task but stopped using it",
+        "5": "I haven't tried using AI for this task"
+      }
+    },
+    {
+      "columns": "Q10_1..10",
+      "meaning": "Length of time using AI for selected AI-assisted task; tenure, not time spent learning or setup.",
+      "codes": {
+        "1": "A month or less",
+        "2": "More than a month but less than 6 months",
+        "3": "More than 6 months but less than 2 years",
+        "4": "2 years or more",
+        "5": "Not sure"
+      }
+    },
+    {
+      "columns": "Q11_1..10",
+      "meaning": "Current weekly task-time category, including AI interaction.",
+      "codes": {
+        "1": "1 hour or less",
+        "2": "More than 1 hour but less than 5 hours",
+        "3": "More than 5 hours but less than 10 hours",
+        "4": "More than 10 hours but less than 20 hours",
+        "5": "20 hours or more",
+        "6": "Not sure"
+      }
+    },
+    {
+      "columns": "Q12_1..10",
+      "meaning": "Share of current task time spent prompting, checking, editing or managing AI output.",
+      "codes": {
+        "1": "All or almost all of it",
+        "2": "Most of it",
+        "3": "About half of it",
+        "4": "A little of it",
+        "5": "None or almost none of it",
+        "6": "Not sure"
+      }
+    },
+    {
+      "columns": "Q13_1..10",
+      "meaning": "Recalled weekly task-time category before AI; includes new-to-respondent task option.",
+      "codes": {
+        "1": "1 hour or less",
+        "2": "More than 1 hour but less than 5 hours",
+        "3": "More than 5 hours but less than 10 hours",
+        "4": "More than 10 hours but less than 20 hours",
+        "5": "20 hours or more",
+        "6": "Not sure",
+        "7": "I did not used to do the task before, without AI"
+      }
+    },
+    {
+      "columns": "Q14_1..10",
+      "meaning": "Extent of changes to AI output before use.",
+      "codes": {
+        "1": "I use it as-is, without any changes",
+        "2": "Minor edits or small fixes",
+        "3": "Significant edits or changes",
+        "4": "Major rework, or most of it has to be redone",
+        "5": "Not sure"
+      }
+    },
+    {
+      "columns": "Q15_1..10",
+      "meaning": "Self-reported tasks previously delegated to a contractor OR coworker that AI now performs mostly or entirely; sources of delegation are combined.",
+      "codes": {
+        "0": "not selected",
+        "1": "selected",
+        "-1": "unlabelled negative code; treat as nonresponse, not a valid answer"
+      },
+      "none_column": "Q15_11 (1 = none of the above)"
+    }
+  ],
+  "additional_fields": {
+    "CaseID": "Respondent identifier for repeated task records; do not treat task records as independent people.",
+    "insSelectedQ10_Final_1..10": "Recorded task-selection flags for follow-ups; verify against nonblank Q10-Q14.",
+    "DOV_Q6": "Structured vs open-ended work-task question branch; observed 432 structured, 37 open, 634 blank.",
+    "Q26/Q261": "Occupation group/detailed occupation controls.",
+    "ppage/ppeducat/ppgender/ppethm/ppinc7": "Demographic controls, coded; SPSS dictionary contains labels.",
+    "Q8_1..9": "Services indexed ChatGPT, Claude, Gemini, Copilot, Grok, Meta AI, Perplexity, Threlma AI, other, per questionnaire."
+  },
+  "skip_rules": [
+    "Employment screening terminates non-employed or refused (questionnaire pp. 1-2).",
+    "Q1 and Q15 base is all employed respondents. Q15 is not restricted to the tasks selected for Q10 (questionnaire p. 13).",
+    "Q3-Q8 are conditioned on recent service use; work follow-ups require Q5 use to include work. DOV_Q6 assigns about 90% structured task list and 10% open text.",
+    "Q9 is shown only for Q1-selected regular job tasks and uses overall experience rather than a seven-day limit.",
+    "Q10-Q14 are shown only for Q9=2 or 3. At most five qualifying tasks are selected, prioritizing tasks where AI does most/all. Other qualifying tasks are randomly selected. This makes selected tasks nonuniform; naive pooling does not represent every AI-assisted task.",
+    "Blank cells generally reflect routing or unselected tasks, not zero use or zero effort. Negative -1 is outside listed answer codes and is not labelled in SAV metadata. Treat separately as missing; never infer a numeric category.",
+    "Not sure is a distinct response. Q13=7 is a new task, not zero baseline time. Current/before hours are intervals with open top category; do not assign exact savings without explicit assumptions."
+  ],
+  "counts": {
+    "Q15": {
+      "selected_at_least_one_task": 212,
+      "none_of_above": 875,
+      "unlabelled_negative_code": 16,
+      "valid_response_base": 1087,
+      "weighted_any_pct_all_1103": 19.8805,
+      "weighted_any_pct_valid_1087": 20.1673,
+      "denominator_note": "Published task percentages use all 1,103, including 16 negative-coded responses; valid-answer sensitivity has base 1,087. Any-task union calculated directly from individual records, not summed task shares.",
+      "by_task": [
+        {
+          "task_index": 1,
+          "n_selected": 58,
+          "weighted_pct_all_1103": 5.3462,
+          "published_pct": 5.35
+        },
+        {
+          "task_index": 2,
+          "n_selected": 42,
+          "weighted_pct_all_1103": 3.8967,
+          "published_pct": 3.9
+        },
+        {
+          "task_index": 3,
+          "n_selected": 62,
+          "weighted_pct_all_1103": 5.7319,
+          "published_pct": 5.73
+        },
+        {
+          "task_index": 4,
+          "n_selected": 30,
+          "weighted_pct_all_1103": 2.8635,
+          "published_pct": 2.86
+        },
+        {
+          "task_index": 5,
+          "n_selected": 77,
+          "weighted_pct_all_1103": 7.1016,
+          "published_pct": 7.1
+        },
+        {
+          "task_index": 6,
+          "n_selected": 31,
+          "weighted_pct_all_1103": 2.9378,
+          "published_pct": 2.94
+        },
+        {
+          "task_index": 7,
+          "n_selected": 53,
+          "weighted_pct_all_1103": 5.0372,
+          "published_pct": 5.04
+        },
+        {
+          "task_index": 8,
+          "n_selected": 46,
+          "weighted_pct_all_1103": 4.3655,
+          "published_pct": 4.37
+        },
+        {
+          "task_index": 9,
+          "n_selected": 36,
+          "weighted_pct_all_1103": 3.4288,
+          "published_pct": 3.43
+        },
+        {
+          "task_index": 10,
+          "n_selected": 26,
+          "weighted_pct_all_1103": 2.3962,
+          "published_pct": 2.4
+        }
+      ]
+    },
+    "task_followups": {
+      "Q9": {
+        "respondents_with_nonblank_item": 715,
+        "task_cells_nonblank": 2288,
+        "task_cells_valid": 2272,
+        "category_counts": {
+          "5": 476,
+          "4": 72,
+          "2": 759,
+          "1": 865,
+          "3": 100,
+          "-1": 16
+        }
+      },
+      "Q10": {
+        "respondents_with_nonblank_item": 317,
+        "task_cells_nonblank": 798,
+        "task_cells_valid": 797,
+        "category_counts": {
+          "2": 221,
+          "1": 101,
+          "3": 362,
+          "4": 99,
+          "5": 14,
+          "-1": 1
+        }
+      },
+      "Q11": {
+        "respondents_with_nonblank_item": 317,
+        "task_cells_nonblank": 798,
+        "task_cells_valid": 797,
+        "category_counts": {
+          "2": 277,
+          "5": 45,
+          "4": 89,
+          "6": 15,
+          "3": 205,
+          "1": 166,
+          "-1": 1
+        }
+      },
+      "Q12": {
+        "respondents_with_nonblank_item": 317,
+        "task_cells_nonblank": 798,
+        "task_cells_valid": 797,
+        "category_counts": {
+          "2": 118,
+          "1": 54,
+          "3": 210,
+          "5": 63,
+          "4": 337,
+          "6": 15,
+          "-1": 1
+        }
+      },
+      "Q13": {
+        "respondents_with_nonblank_item": 317,
+        "task_cells_nonblank": 798,
+        "task_cells_valid": 797,
+        "category_counts": {
+          "4": 117,
+          "6": 52,
+          "5": 85,
+          "3": 199,
+          "2": 202,
+          "1": 121,
+          "7": 21,
+          "-1": 1
+        }
+      },
+      "Q14": {
+        "respondents_with_nonblank_item": 317,
+        "task_cells_nonblank": 798,
+        "task_cells_valid": 798,
+        "category_counts": {
+          "3": 217,
+          "2": 482,
+          "4": 36,
+          "1": 45,
+          "5": 18
+        }
+      }
+    },
+    "max_followup_tasks_per_respondent": 5,
+    "published_selected_examples": [
+      {
+        "question": "q9_task_approach",
+        "response": "AI does most or all of it",
+        "n": 100,
+        "n_base": 2272,
+        "weighted_pct": 4.68
+      },
+      {
+        "question": "q14_editing",
+        "response": "Use as-is, no changes",
+        "n": 45,
+        "n_base": 798,
+        "weighted_pct": 5.86
+      },
+      {
+        "question": "q14_editing",
+        "response": "Significant edits or changes",
+        "n": 217,
+        "n_base": 798,
+        "weighted_pct": 27.1
+      },
+      {
+        "question": "q14_editing",
+        "response": "Major rework or mostly redone",
+        "n": 36,
+        "n_base": 798,
+        "weighted_pct": 4.76
+      }
+    ]
+  },
+  "economic_use": {
+    "substitution_premise": "Q15 measures reported replacement of previously delegated human tasks; Q9 separates partial assistance from mostly/all AI. Descriptive prevalences or associations by task, occupation and AI tenure can assess whether a universal complete-substitution assumption is plausible.",
+    "fixed_cost_assumption": "Q8 describes payment arrangement but no price; Q10 is adoption tenure. Q12/Q14 reveal recurring oversight/editing burdens and can motivate positive task-time costs. None measures one-time learning, setup, integration, adoption expenditure or monetary fixed cost. Do not identify these recurring burdens as fixed adoption costs.",
+    "time_cost": "Q11 vs Q13 supports a recalled categorical before/current comparison among selected current users. This is neither a panel nor a causal productivity estimate; output volume, quality, task mix and selection can change.",
+    "not_human_price_response": "No contractor rates, service transaction prices, bids, wages linked to task transactions, purchases, spending amounts, market quantity or counterfactual price path. Q1/Q15 task about determining prices is an activity indicator, not observed price data. Contractor and coworker responses are combined. Cannot identify human-price elasticity or equilibrium price response.",
+    "not_causal": "Cross-sectional self-reports, endogenous AI adoption, recall, task selection and combined coworker/contractor wording prevent causal attribution."
+  },
+  "audit_checks": [
+    "Row count agrees with official analyzed sample and SPSS header.",
+    "CSV columns agree with 333 SPSS variables.",
+    "CaseID unique across 1,103 rows.",
+    "Q15 ten per-task counts and weighted percentages match official aggregate CSV to displayed rounding.",
+    "Observed follow-ups never exceed five tasks.",
+    "Two privacy-redacted QF1 rows match official notice."
+  ],
+  "support_files": [
+    "questionnaire_extracted.txt",
+    "methodology_extracted.txt",
+    "spss_dictionary.json",
+    "inspect_epoch.py",
+    "read_sav_dictionary.py",
+    "check_counts.py",
+    "create_audit.py"
+  ]
+}

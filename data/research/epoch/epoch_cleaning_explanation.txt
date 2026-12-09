@@ -1,0 +1,21 @@
+Epoch AI / Ipsos July 2026: cleaned substitution evidence
+
+The respondent dataset retains all 1,103 records and the final Ipsos weight. It contains a generated row index and Q15 fields only. Direct source identifiers, demographics and free text are omitted. Each of the 16 negative-coded Q15 responses is missing, not zero. No records are dropped.
+
+Among 1,087 valid answers, 212 respondents selected at least one task previously delegated to a contractor or coworker that AI now handles mostly or entirely. The weighted share is 20.17% (about 20.2%). The approximate 95% Wilson interval using Kish effective sample size is 17.87% to 22.67%. Item nonresponse and reporting bias are not included in this interval.
+
+The main denominator includes only valid answers. For comparison with the source publication's all-sample base convention, weighted documented reports divided by all 1,103 sample weights equal 19.88%. This alternate denominator does not recode missing responses as no substitution.
+
+For the ECON7496 pricing model, this survey supplies descriptive evidence that respondents report some substitution of AI for formerly delegated human tasks. Contractor and coworker substitution cannot be separated. It does not measure human service prices, spending, transaction quantities, or one-time AI adoption costs and cannot test a human-price response or identify causality.
+
+Q9-Q14 are documented in epoch_audit.json but intentionally excluded from this focused cleaned file. Their task follow-ups are conditional and limited to at most five tasks per user. Recalled before/current time is not a causal productivity comparison. Prompting and editing are recurring effort, not measured fixed adoption costs.
+
+Files
+- epoch_q15_cleaned.csv: respondent-level analysis data (1,103 rows).
+- epoch_q15_field_dictionary.csv: every cleaned field and missing-value rule.
+- epoch_q15_task_summary.csv: ten task-level descriptive summaries with both denominators.
+- epoch_q15_summary.json: main calculation, numerator/denominator, uncertainty and limitations.
+- epoch_cleaning_log.json: transformations, checks and checksums.
+- clean_epoch.py: reproducible standard-library Python cleaning. Run python clean_epoch.py in this directory.
+
+Source: Epoch AI, Polling on AI usage (July 2026), with Ipsos. https://epoch.ai/data/polling/2026-07. Accessed 9 December 2026. Data licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. The original CSV, SAV, questionnaire and methodology are retained unchanged.

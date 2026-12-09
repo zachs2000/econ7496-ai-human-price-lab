@@ -1,0 +1,39 @@
+{
+  "dataset": "Epoch AI / Ipsos July 2026 AI-at-work survey",
+  "source_url": "https://epoch.ai/data/polling/2026-07",
+  "license": "CC BY 4.0. Credit Epoch AI and Ipsos.",
+  "question": "Any listed task previously delegated to a contractor or coworker that AI now performs mostly or entirely",
+  "unit": "respondent",
+  "population": "Employed US adults age 18+, English-language survey, July 10-19 2026",
+  "clean_rows": 1103,
+  "valid_answer_n": 1087,
+  "missing_answer_n": 16,
+  "any_substitution_n": 212,
+  "none_of_listed_tasks_n": 875,
+  "weighted_valid_answer_sum": "1087.3108",
+  "weighted_any_substitution_sum": "219.2814",
+  "weighted_full_sample_sum": "1102.9992",
+  "weighted_pct_valid_answers": 20.16731554584025,
+  "unweighted_pct_valid_answers": 19.50321987120515,
+  "kish_effective_n_valid_answers": 1071.8271108720373,
+  "approx_95pct_wilson_interval_pct": [
+    17.873632315061805,
+    22.674077474035975
+  ],
+  "approx_90pct_wilson_interval_pct": [
+    18.22762162372016,
+    22.257239661185444
+  ],
+  "interval_method": "Approximate Wilson score interval with Kish effective sample size from respondent weights; does not address nonresponse or reporting bias.",
+  "estimate_formula": "100 * sum(final_weight * any_substitution among q15_answered=1) / sum(final_weight among q15_answered=1)",
+  "full_sample_documented_reports_pct": 19.880467728353747,
+  "full_sample_note": "Denominator sensitivity only: weighted documented reports divided by all 1,103 weights matches the published per-task base convention. Missing responses remain missing in cleaned data. Do not label nonrespondents as no substitution.",
+  "interpretation": "20.2% of valid-answer weighted respondents reported at least one listed task formerly delegated to a contractor or coworker now handled mostly or entirely by AI. This is a descriptive self-report, not a causal estimate or a price-response result.",
+  "limitations": [
+    "Contractors and coworkers are combined, so the outcome cannot isolate purchased outside services.",
+    "A selected task is not the number of jobs displaced or the amount of human spending displaced.",
+    "No human service prices, fees, spending, task quantities or one-time adoption cost amounts are observed.",
+    "Valid-answer analysis assumes the weighted answering sample is appropriate; weighting does not automatically repair item nonresponse.",
+    "No causal identification: AI adoption is endogenous and the measures are retrospective self-reports."
+  ]
+}
