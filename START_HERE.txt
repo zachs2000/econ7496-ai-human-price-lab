@@ -1,0 +1,49 @@
+ECON 7496: Human-Service Pricing and Better Free AI
+Zexiang Sun | Prepared for Professor Wall | 9 December 2026
+
+OPEN THE DASHBOARD
+Extract the whole ZIP to one folder, then open index.html in a modern browser.
+No installation, login, internet connection, or Python is needed to use it.
+Keep the JS, CSS and data folders with index.html.
+
+1. Explore the model: two customers or continuous demand; parameters and effects.
+2. Setup & derivation: utilities, demand, optimization, constraints and dictionary.
+3. Data & testing plan: real observations, cleaning, downloads and a conditional
+   empirical demand exercise. Data_and_Testing_Note.html is a concise readable note.
+
+The scenario table distinguishes fixed assumptions, changed AI value and computed
+results. Dynamic charts mark customer price cutoffs, optimal-strategy changes and
+exit. Setup explains the seller, AI outside option, buyers and simplifications.
+Data & testing plan explains WTP, each source study's question, row-level meaning,
+how data enter a conditional demand calculation, and the missing direct test.
+
+WHAT HAS / HAS NOT BEEN TESTED
+The model permits a conditional human-fee rise and also generates counterexamples.
+Public data support descriptive valuation and substitution checks. They do not
+identify the causal effect of an AI-quality improvement on actual human fees.
+All AI values and human production costs in the exercises are assumed.
+
+REPRODUCE DATA CLEANING (optional, Python 3 standard library only)
+From the extracted folder:
+python data/research/consumer/clean_consumer_data.py
+python data/research/epoch/clean_epoch.py
+These overwrite derived outputs only. Original CSV inputs remain unchanged.
+The consumer script compares sample sizes and normalized means to the publisher's
+results. The Epoch script checks its input hash and preserves missingness.
+data/research/SHA256.json records exact packaged file hashes.
+
+SOURCES
+Langer, E. J., & Maymin, P. Z. (2026). When intelligence is cheap, mindfulness is
+priceless: AI performance and the value of human production.
+Frontiers in Artificial Intelligence. https://doi.org/10.3389/frai.2026.1914761
+Consumer materials are from the article's public supplement (CC BY attribution).
+
+Epoch AI / Ipsos (2026). Polling on AI usage, July 2026.
+https://epoch.ai/data/polling/2026-07 (CC BY 4.0).
+
+This package contains no private SHU email, grades, account IDs or medical data.
+Website: https://ai-human-service-price-lab-dec2026.marinemount128.chatgpt.site/
+The website is intended for anyone with the link, without login. Its HTML pages
+request noindex, nofollow, noarchive. These are requests, not access controls.
+The source repository is private under zachs2000; site visitors do not need access
+to the repository. The complete offline ZIP can also be shared with a reviewer.
