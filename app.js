@@ -21,7 +21,7 @@ function bounds(id){let f=fields.find(f=>f[0]===id),lo=f[3],hi=f[4];if(id==='L'&
 function controls(){
  $('shapeControl').hidden=mode==='two';
  html('inputs',activeFields().map(f=>{let [id,label,help,,,step]=f,[min,max]=bounds(id),symbol={a0:'a₀',a1:'a₁'}[id]||id;
- return '<div class="control"><div class="control-heading"><label for="n_'+id+'">'+label+' <span class="symbol">'+symbol+'</span></label><input type="number" id="n_'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x[id]+'" aria-describedby="help_'+id+'"></div><input type="range" id="r_'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x[id]+'" aria-label="'+label+' slider"><small id="help_'+id+'">'+help+'</small><small class="bound" id="bound_'+id+'">Allowed: '+fmt(min)+' to '+fmt(max)+'</small></div>';
+ return '<div class="control"><div class="control-heading"><label for="n_'+id+'">'+label+' <span class="symbol">'+symbol+'</span></label><input type="number" id="n_'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x[id]+'" aria-describedby="help_'+id+'"></div><input type="range" id="r_'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x[id]+'" aria-label="'+label+' slider"><small class="control-help" id="help_'+id+'">'+help+'</small><small class="bound" id="bound_'+id+'">Allowed: '+fmt(min)+' to '+fmt(max)+'</small></div>';
  }).join(''));
  activeFields().forEach(([id])=>['n_','r_'].forEach(pre=>$(pre+id).oninput=e=>{x[id]=e.target.value===''?NaN:Number(e.target.value);$(pre==='n_'?'r_'+id:'n_'+id).value=e.target.value;update();}));
  syncBounds();
@@ -47,7 +47,7 @@ function chart({series,xmax,xmin=0,ymax,ymin=0,xlabel,ylabel,markers=[],cutoffs=
 function update(){
  syncBounds();let e=M.errors(x,mode,shape);
  activeFields().forEach(([id])=>{if(Number.isFinite(x[id])&&(x[id]<fields.find(f=>f[0]===id)[3]||x[id]>fields.find(f=>f[0]===id)[4]))e.push(id+' is outside the displayed exploration range.');});
- $('validation').textContent=e.join(' ');$('export').disabled=!!e.length;document.querySelector('.workspace').classList.toggle('invalid',!!e.length);
+ $('validation').textContent=e.join(' ');$('export').disabled=!!e.length;document.querySelector('.workspace').classList.toggle('invalid',!!e.length);$('lab').classList.toggle('invalid',!!e.length);
  $('twoModel').classList.toggle('selected',mode==='two');$('curveModel').classList.toggle('selected',mode==='continuous');
  $('modelSummary').textContent=mode==='two'?'Exactly two customers, one job each: A has a routine use; B has a high-value use. One human provider posts one fee for both.':'Many customers, one job each. Their valuations vary within a known distribution; demand is a curve rather than two isolated decisions.';
  if(e.length){html('result','<h2>Correct the assumptions to calculate results</h2><p>'+e.join(' ')+'</p>');html('metrics','');html('workedExample','<p>Correct the model inputs to see the worked calculation.</p>');return;}
@@ -57,11 +57,7 @@ function update(){
  let reason=after.p===null?'No feasible fee earns strictly positive profit. The displayed fee is undefined, not zero.':delta>1e-7?'The provider sacrifices some sales and charges more to the remaining buyers. Every buyer’s maximum acceptable human fee still falls when AI improves.':'The effect is conditional: demand shape, cost, and the size of the AI improvement determine the profit-maximizing fee.';
  if(before.tie||after.tie)reason+=' There are tied optima in at least one period; the lower positive-profit fee is displayed. Zero-profit ties are displayed as exit.';
  html('result','<h2>'+title+'</h2><p>'+reason+'</p>');
- html('metrics',[
- ['Optimal fee p*',money(before.p)+' → '+money(after.p),delta===null?'No fee comparison without trade':'Change: '+(delta>0?'+':'')+money(delta)],
- ['Human jobs sold D*',fmt(before.D)+' → '+fmt(after.D),pct(before.q)+' → '+pct(after.q)+' of '+fmt(N)+' potential customers'],
- ['Total profit Π*',money(before.profit)+' → '+money(after.profit),'For the whole market; not per customer']
- ].map(v=>'<div class="metric"><span class="label">'+v[0]+'</span><strong>'+v[1]+'</strong><small>'+v[2]+'</small></div>').join(''));
+ showResultSummary(before,after,N,delta);
  const periods=[['Before',x.a0,before],['After',x.a1,after]];
  if(mode==='two'){
  html('buyers','<div class="customer-cards">'+[['A','Routine use',x.L],['B','High-value use',x.H]].map(([id,label,v])=>'<div class="customer-card"><h3>Customer '+id+' · '+label+'</h3><p>Human gross value v<sub>'+id+'</sub> = <b>'+money(v)+'</b> (assumed)</p>'+table(['Period','Human utility v − p*','Free-AI utility a','Choice'],periods.map(([period,a,r])=>{let human=r.p===null?null:v-r.p,choose=human!==null&&human>=a-1e-8;return {cells:[period,human===null?'Unavailable':money(human),money(a),choose?'<b>Human</b>'+(Math.abs(human-a)<1e-8?' · equal utility':''):'AI']};}))+'</div>').join('')+'</div><p class="footnote">At equal utility, a customer chooses human service. Setting the fee an arbitrarily small amount lower removes this tie without changing the mechanism.</p>');

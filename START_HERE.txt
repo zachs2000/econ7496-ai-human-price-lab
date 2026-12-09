@@ -6,9 +6,9 @@ Extract the whole ZIP to one folder, then open index.html in a modern browser.
 No installation, login, internet connection, or Python is needed to use it.
 Keep the JS, CSS and data folders with index.html.
 
-1. Explore the model: two customers or continuous demand; parameters and effects.
-2. Setup & derivation: utilities, demand, optimization, constraints and dictionary.
-3. Data & testing plan: real observations, cleaning, downloads and a conditional
+1. Model dashboard: open the collapsed guides above the model for assumptions,
+   parameters, derivation and cutoffs. Results appear below the guides.
+2. Data & testing plan: real observations, cleaning, downloads and a conditional
    empirical demand exercise. Data_and_Testing_Note.html is a concise readable note.
 
 The scenario table distinguishes fixed assumptions, changed AI value and computed
@@ -45,5 +45,6 @@ This package contains no private SHU email, grades, account IDs or medical data.
 Website: https://ai-human-service-price-lab-dec2026.marinemount128.chatgpt.site/
 The website is intended for anyone with the link, without login. Its HTML pages
 request noindex, nofollow, noarchive. These are requests, not access controls.
-The source repository is private under zachs2000; site visitors do not need access
-to the repository. The complete offline ZIP can also be shared with a reviewer.
+The source repository is public under zachs2000:
+https://github.com/zachs2000/econ7496-ai-human-price-lab
+GitHub Pages: https://zachs2000.github.io/econ7496-ai-human-price-lab/ The complete offline ZIP can also be shared with a reviewer.

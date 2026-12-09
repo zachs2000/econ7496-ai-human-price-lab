@@ -78,3 +78,30 @@ function showCutoffs(before,after){
  ['w (mixture only)','L+w−a moves right; H−w−a moves left','Shrinks the empty middle; recompute global switches','H−c while s>0; at s=0 the upper support changes']
  ].map(cells=>({cells})))+'</div><p>For the uniform benchmark, the same 2L−H−c boundary separates full and partial coverage, without a jump. In full coverage dp*/da=−1; in partial coverage dp*/da=−1/2. For two customers dp*/da=−1 within either target strategy, with a possible upward jump at a†.</p>');
 }
+
+function showResultSummary(before,after,N,delta){
+ const icons=[
+  '<path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7.5" cy="7.5" r="1"/>',
+  '<circle cx="8" cy="7" r="3"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 4 4v3"/>',
+  '<path d="M3 3v18h18M7 17v-5M12 17V8M17 17V4"/>'
+ ];
+ const signed=v=>(v>0?'+':'')+money(v);
+ const cards=[
+  ['Optimal human fee',money(before.p),money(after.p),delta===null?'No traded-fee comparison':signed(delta)+' per job',before.p,after.p],
+  ['Human jobs sold',fmt(before.D),fmt(after.D),(after.D-before.D>0?'+':'')+fmt(after.D-before.D)+' jobs · '+pct(after.q)+' of market after',before.D,after.D],
+  ['Total human profit',money(before.profit),money(after.profit),signed(after.profit-before.profit)+' for the whole market',before.profit,after.profit]
+ ];
+ html('metrics',cards.map((v,i)=>{
+  const max=Math.max(v[4]||0,v[5]||0,1);
+  return '<div class="metric"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg></span><span class="label">'+v[0]+'</span><div class="metric-values"><div><small>Before</small><strong>'+v[1]+'</strong></div><span class="metric-arrow" aria-hidden="true">→</span><div><small>After</small><strong>'+v[2]+'</strong></div></div><div class="mini-bars" aria-hidden="true"><i class="before" style="width:'+100*(v[4]||0)/max+'%"></i><i class="after" style="width:'+100*(v[5]||0)/max+'%"></i></div><small class="metric-change">'+v[3]+'</small></div>';
+ }).join(''));
+ html('scenarioSnapshot','<span>ONLY CHANGED INPUT</span><b>AI net value: <em>Before '+money(x.a0)+'</em> → <em>After '+money(x.a1)+'</em></b><small>Human values, cost and market size stay fixed.</small>');
+ const critical=M.criticalAI(x,mode,shape);
+ html('criticalSummary',critical.length?critical.map(k=>{
+  const crossing=x.a0<=k.a&&x.a1>k.a;
+  let label=k.kind==='exit'?'Human-service exit':k.kind==='jump'?'Target-market switch':'Coverage / pricing boundary';
+  let detail=k.kind==='exit'?'At or above this AI value: no profitable human sales.':k.kind==='jump'?'Fee jumps from '+money(k.pLeft)+' toward '+money(k.pRight)+' just above this point.':'The optimal fee changes slope; there is no price jump.';
+  let state=k.kind==='exit'?(x.a1>=k.a?'After: no human sales':'After: below exit'):crossing?'Your scenarios cross this cutoff':x.a1<=k.a?'Both scenarios at or below it':'Both scenarios above it';
+  return '<div class="cutoff-card '+(k.kind==='exit'?'exit':'')+'"><span>'+label+'</span><strong>a = '+money(k.a)+'</strong><p>'+detail+'</p><small>'+state+'</small></div>';
+ }).join(''):'<p>No positive-profit human market exists for any nonnegative AI value under these assumptions.</p>');
+}
