@@ -1,0 +1,13 @@
+study_id,product,reference_usd,cap_usd,winsor_lower_usd,winsor_upper_usd,n_capped,n_winsor_changed,n_total_changed
+study1,bread,6,60,0.73625,15.0,2,45,45
+study1,diagnosis,150,1500,0.0,250.0,1,14,14
+study1,painting,200,2000,0.0,499.875,0,26,26
+study1,music,10,100,0.0,25.0,5,25,25
+study1,essay,5,50,0.0,25.0,16,23,23
+study1,bowl,35,350,0.0,60.0,1,23,23
+study2,bread,6,30,,,2,0,2
+study2,diagnosis,150,750,,,3,0,3
+study2,painting,200,1000,,,2,0,2
+study2,music,10,50,,,7,0,7
+study2,essay,5,25,,,12,0,12
+study2,bowl,35,175,,,1,0,1

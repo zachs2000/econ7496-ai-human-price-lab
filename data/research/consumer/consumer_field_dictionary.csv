@@ -1,0 +1,11 @@
+field,definition
+study_id,Study 1 or Study 2; never pool conditions across studies
+record_order,Non-temporal source row identifier; links six product rows for one retained response
+condition,Assigned human/AI production description; separate groups
+product,One of six items; analyze separately
+reference_usd,"Price anchor supplied by original study, USD"
+wtp_raw_usd,"Original stated willingness to pay, USD, retained sample"
+wtp_clean_usd,"After registered cap and (Study 1 only) winsorization, USD"
+was_capped,1 if original exceeded registered cap; otherwise 0
+was_winsorized,1 if capped value changed by pooled product quantile rule; otherwise 0
+quality_rating,Original quality rating; not used to estimate the pricing model
